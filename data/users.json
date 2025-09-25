@@ -1,0 +1,34 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "John",
+            "surname": "Doe",
+            "email": "user@gmail.com",
+            "issuedBook": "5",
+            "issuedDate": "2023-10-01",
+            "returnDate": "2023-10-15",
+            "subscriptionDate": "2023-09-30"
+        },
+        {
+            "id": 2,
+            "name": "Jane",
+            "surname": "Smith",
+            "email": "user@gmail.com",
+            "issuedBook": "3",
+            "issuedDate": "2023-10-05",
+            "returnDate": "2023-10-20",
+            "subscriptionDate": "2023-09-25"
+        },
+        {
+            "id": 3,
+            "name": "Alice",
+            "surname": "Johnson",
+            "email": "user@gmail.com",
+            "issuedBook": "2",
+            "issuedDate": "2023-10-10",
+            "returnDate": "2023-10-25",
+            "subscriptionDate": "2023-09-20"
+        }
+    ]
+}
