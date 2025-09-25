@@ -2,12 +2,19 @@ const express = require('express');
 const {users} = require('./data/users.json');
 const {books} = require('./data/books.json');
 
+const dotenv = require('dotenv');
+
+const connectDB = require('./databaseConnection');
+
 // importing routes
 
 const userRoutes = require('./routes/users');
 const booksRoutes = require('./routes/books');
 
+dotenv.config();
+
 const app = express();
+connectDB();
 
 const Port = 8001;
 
