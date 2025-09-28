@@ -21,7 +21,7 @@ const bookSchema = new Schema({
     },
     published_date: {
         type: Date,
-        required: true  
+        required:false
     },
     genre: {
         type: String,

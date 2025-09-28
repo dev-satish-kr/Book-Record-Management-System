@@ -2,8 +2,7 @@ const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
 const userSchema = new Schema({
-    name:
-    { 
+    name: {
         type: String,
         required: true,
         unique: true
@@ -20,23 +19,23 @@ const userSchema = new Schema({
     issuedBooks: [{
         type: Schema.Types.ObjectId,
         ref: 'Book',
-        required: false
+        required: true
     }],
     issuedDate: {
         type: Date,
-        required: false
+        required: true
     },
     returnDate: {
         type: Date,
-        required: false
+        required: true
     },
     subscriptionType: {
         type: String,
-        required: true
+        required: false
     },
     subscriptionDate: {
         type: Date,
-        required: true
+        required: false
     }
     
 

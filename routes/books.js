@@ -1,5 +1,6 @@
 const express = require('express');
 const {books} = require('../data/books.json');
+const { getAllBooks, getBookById, createBook, updateBookById, addNewBook, deleteBookById } = require('../controllers/book-controller');
 
 const router = express.Router();
 
@@ -10,12 +11,14 @@ const router = express.Router();
   * Access : Public
   * Parameters : none
   */
-router.get('/', (req, res) => {
-    res.status(200).json({
-        success: true,
-        data: books
-    });
-});
+
+// router.get('/', (req, res) => {
+//     res.status(200).json({
+//         success: true,
+//         data: books
+//     });
+// });
+router.get('/', getAllBooks);
 
 
 /**
@@ -26,22 +29,24 @@ router.get('/', (req, res) => {
  * Parameters : id  
  */
 
-router.get("/:id", (req, res) => {
-    const {id} = req.params;
-    const book = books.find((each) => each.id == id);
+// router.get("/:id", (req, res) => {
+//     const {id} = req.params;
+//     const book = books.find((each) => each.id == id);
     
-    if(!book){
-        return res.status(404).json({
-            success:false,
-            message:"Book Not found"
-        })
-    }
-    return res.status(200).json({
-        success:true,
-        data:book
-    })
+//     if(!book){
+//         return res.status(404).json({
+//             success:false,
+//             message:"Book Not found"
+//         })
+//     }
+//     return res.status(200).json({
+//         success:true,
+//         data:book
+//     })
 
-});
+// });
+
+router.get('/:id', getBookById);
 
 /**
  * Routes :/books
@@ -51,24 +56,25 @@ router.get("/:id", (req, res) => {
  * Parameters : None 
  */
 
-router.post('/',(req,res) => {
-    const {id,name,author,genre,price,publisher}=req.body;
-    const book = books.find((each)=>each.id == id);
+// router.post('/',(req,res) => {
+//     const {id,name,author,genre,price,publisher}=req.body;
+//     const book = books.find((each)=>each.id == id);
 
-    if(book){
-        return res.status(404).json({
-            success: false,
-            message:"Book exits with the given id "
-    })
-    }
-    const newBook = books.push({id,name,author,genre,price,publisher})
-    return res.status(201).json({
-        success:true,
-        data:newBook
-    })
+//     if(book){
+//         return res.status(404).json({
+//             success: false,
+//             message:"Book exits with the given id "
+//     })
+//     }
+//     const newBook = books.push({id,name,author,genre,price,publisher})
+//     return res.status(201).json({
+//         success:true,
+//         data:newBook
+//     })
 
-})
+// })
 
+router.post('/', addNewBook);
 
 /**
  * Routes :/books/id
@@ -78,29 +84,31 @@ router.post('/',(req,res) => {
  * Parameters : id
  */
 
-router.put('/:id', (req, res) => {
-    const { id } = req.params;
-    // Accept book fields directly from req.body
-    const bookIndex = books.findIndex((each) => each.id == id);
+// router.put('/:id', (req, res) => {
+//     const { id } = req.params;
+//     // Accept book fields directly from req.body
+//     const bookIndex = books.findIndex((each) => each.id == id);
 
-    if (bookIndex === -1) {
-        return res.status(404).json({
-            success: false,
-            message: "Book not found for the given id"
-        });
-    }
+//     if (bookIndex === -1) {
+//         return res.status(404).json({
+//             success: false,
+//             message: "Book not found for the given id"
+//         });
+//     }
 
-    // Update the book object in place
-    books[bookIndex] = {
-        ...books[bookIndex],
-        ...req.body,
-    };
+//     // Update the book object in place
+//     books[bookIndex] = {
+//         ...books[bookIndex],
+//         ...req.body,
+//     };
 
-    return res.status(200).json({
-        success: true,
-        data: books[bookIndex]
-    });
-});
+//     return res.status(200).json({
+//         success: true,
+//         data: books[bookIndex]
+//     });
+// });
+
+router.put('/:id', updateBookById);
 
 /**
  * Routes :/books/id
@@ -110,23 +118,23 @@ router.put('/:id', (req, res) => {
  * Parameters : id
  */
 
-router.delete('/:id', (req, res) => {
-    const { id } = req.params;
-    const book = books.find((each) => each.id == id);
-    if (!book) {
-        return res.status(404).json({
-            success: false,
-            message: "Book not found for the given id"
-        });
-    }
-    const index = books.indexOf(book);
-    books.splice(index, 1);
+// router.delete('/:id', (req, res) => {
+//     const { id } = req.params;
+//     const book = books.find((each) => each.id == id);
+//     if (!book) {
+//         return res.status(404).json({
+//             success: false,
+//             message: "Book not found for the given id"
+//         });
+//     }
+//     const index = books.indexOf(book);
+//     books.splice(index, 1);
 
-    return res.status(200).json({
-        success: true,
-        data: book
-    });
-}); 
-
+//     return res.status(200).json({
+//         success: true,
+//         data: book
+//     });
+// }); 
+router.delete('/:id',deleteBookById);
 
 module.exports = router;
